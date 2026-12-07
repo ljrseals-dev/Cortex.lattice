@@ -1,60 +1,47 @@
 # Legal and licensing notes
 
-**Status:** Gate A approved — Option A.
+**Project license:** MIT.
+**Copyright:** Copyright (c) 2026 Lewis James Seals Jr.
 **Truth-status labels:** OFFICIAL | CONSENSUS | PLAUSIBLE | SPECULATIVE | UNKNOWN.
 
-This file records repository provenance and the text of the upstream license. It is not legal advice.
+This file records the project's licensing and provenance statements. It is not
+legal advice.
 
-## Scope and ownership
+## CORTEX-LATTICE license
 
-- **CONSENSUS:** CORTEX-LATTICE identifies itself as derived from the unofficial PHOTON Rebuilt project; see `NOTICE` and `CREDITS.md`.
-- **OFFICIAL (license text):** The upstream license describes covered material as the reconstruction's converter, HierGen runtime, `.photon` format implementation, source code, and technical documentation, only to the extent the copyright holder has authority to license it.
-- **UNKNOWN:** A file-by-file provenance map has not been completed. This repository therefore does not claim that every file is necessarily covered by the upstream license, nor that every file is independently authored.
-- **UNKNOWN:** The upstream README's statement about permission from a Fujitsu researcher is an upstream assertion, not independent verification of the permission's scope.
+The original CORTEX-LATTICE source code and project documentation are licensed
+under the MIT License reproduced in the root `LICENSE` file.
 
-## Selected licensing approach — Option A
+The MIT License grants permission, free of charge, to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of the Software, subject to
+including the copyright and permission notice in copies or substantial portions.
+It does not impose a noncommercial-use restriction, prohibit commercial use,
+require free distribution, or prohibit charging for products or services.
 
-The owner approved retaining the PHOTON Rebuilt Noncommercial No-Fee License 1.2 for all CORTEX-LATTICE material treated as derived from PHOTON Rebuilt. The full license text is preserved in the root `LICENSE`.
+This project does not impose any additional project-level noncommercial,
+no-fee, or payment restriction.
 
-The owner has expressly rejected an MIT license. No MIT grant is made by this repository.
+## Provenance and scope
 
-This selection does not transfer ownership of independently authored contributions. Their ownership and any separate licensing grant must be established from provenance and author records; no permissive license is implied here. Third-party code, model weights, tokenizers, dependencies, and research remain under their own terms.
+- **OFFICIAL (repository provenance record):** `docs/PROVENANCE.md` records that this was a green-field scaffold created without a PHOTON Rebuilt source tree.
+- **CONSENSUS (repository implementation):** The current legacy importer stores an input `.photon` file as opaque bytes and records provenance; it does not implement the upstream converter or runtime.
+- **UNKNOWN:** Compatibility with arbitrary real-world `.photon` files remains unverified.
+- **CONSENSUS:** References to PHOTON identify historical research or the legacy file format only. They do not claim affiliation, endorsement, or copied source code.
 
-## Material license terms
+## Third-party materials
 
-The following short quotations are from PHOTON Rebuilt Noncommercial No-Fee License 1.2:
+The MIT grant covers original CORTEX-LATTICE code and documentation authored for this project. It does not purport to relicense third-party dependencies, model weights, tokenizers, external tools, or research materials. Those remain subject to their own licenses and applicable rights. Users must check model and dependency terms independently.
 
-| Topic | Quotation | Finding |
-|---|---|---|
-| Permission | “for noncommercial purposes only” | **OFFICIAL** — covered material and derivative versions are granted noncommercial permission. |
-| Commercial activity | “Commercial use requires separate prior written permission” | **OFFICIAL** — commercial use is not granted by this license. |
-| Redistribution | “retain this copyright notice and the full text of this license” | **OFFICIAL** — both must accompany covered redistributions. |
-| Modified versions | “clearly identify themselves as modified versions” | **OFFICIAL** — modifications must be identified. |
-| Additional terms | “remove or weaken the noncommercial and no-fee restrictions” | **OFFICIAL** — additional terms cannot weaken those restrictions. |
-| Third-party material | “outside the scope of this license” | **OFFICIAL** — third-party materials remain under their own terms. |
+## Attribution and non-affiliation
 
-## Renaming and relicensing
+CORTEX-LATTICE is an independent project and is not affiliated with, endorsed by,
+or sponsored by Fujitsu, Kozuchi, or the authors of the PHOTON research. No
+patent, trademark, or other third-party rights are granted by the project
+license beyond the permissions stated in MIT for the project's own material.
 
-- **OFFICIAL:** The license grants no express or implied patent or trademark rights.
-- **CONSENSUS:** CORTEX-LATTICE uses a distinct name and the repository's NOTICE disclaims affiliation and endorsement.
-- **PLAUSIBLE:** A project rename does not, by itself, remove the obligations attached to covered derived material. Attribution, the full license, and noncommercial/no-fee restrictions should remain.
-- **UNKNOWN:** The upstream license does not expressly describe every possible product rename, branding change, or separation of independently authored files.
-- **OFFICIAL:** Covered derived material cannot be relicensed under terms that remove or weaken its noncommercial/no-fee restrictions.
-- **UNKNOWN:** Whether any specific file can be separately relicensed depends on its provenance, authorship, and any third-party rights. Obtain written permission from the relevant rights holder before broadening rights in covered material.
+## Documents
 
-## Preservation checklist
-
-For redistribution of covered material:
-
-1. Preserve the upstream copyright notice and the complete license text.
-2. Identify modified versions.
-3. Do not add terms that weaken noncommercial/no-fee restrictions.
-4. Preserve attribution and non-affiliation statements.
-5. Keep model weights, tokenizers, dependencies, and other third-party notices and licenses intact.
-
-## Remaining UNKNOWN items
-
-- Exact file-level boundary between PHOTON-derived and independently authored material.
-- Scope and authority of any upstream permission attributed to a Fujitsu researcher.
-- Whether additional rights-holder permissions are needed for any particular incorporated file.
-- Whether a proposed future rename or separate license grant affects third-party rights.
+Project-authored documentation in this repository is covered by the same MIT
+License as the project code, unless a document expressly identifies third-party
+material governed by separate terms. The root LICENSE is the controlling
+project license text.
