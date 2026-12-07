@@ -4,13 +4,17 @@
 
 Version **0.1.0-alpha** (experimental).
 
-CORTEX-LATTICE is an independently branded project derived from the unofficial
-**PHOTON Rebuilt** lineage (itself based on the published PHOTON paper). It is
-**not** affiliated with Fujitsu or Kozuchi. Covered PHOTON-derived material is
-subject to the PHOTON Rebuilt Noncommercial No-Fee License 1.2. See
-`LICENSE`, `NOTICE`, `CREDITS.md`, and `docs/LEGAL.md`. No MIT license is
-granted by this repository. The licensing boundary for independently authored
-files remains subject to provenance review.
+CORTEX-LATTICE is a green-field implementation created without copying a
+PHOTON Rebuilt source tree. It includes an experimental, opaque importer for
+legacy `.photon` files; that compatibility feature does not make this project
+an official PHOTON implementation or imply affiliation with Fujitsu or Kozuchi.
+
+The original CORTEX-LATTICE code and project documentation are licensed under
+the **MIT License**. See `LICENSE`. The MIT license permits commercial and
+noncommercial use, modification, redistribution, and sale, subject to its
+notice-retention condition. No additional project-level use or fee restriction
+is imposed. Third-party dependencies, model weights, and external materials
+remain subject to their own licenses.
 
 Built to the local-first, truth-status, and anatomical-architecture standards of
 [`ljrseals-dev/5-Senses`](https://github.com/ljrseals-dev/5-Senses).
@@ -72,7 +76,6 @@ The Gate B command set has not been executed in this audit environment. See
 
 ## License
 
-Covered PHOTON-derived material is subject to the PHOTON Rebuilt Noncommercial
-No-Fee License 1.2 in `LICENSE`. No MIT license is granted. Independently
-authored contributions and third-party components retain their respective
-rights and terms; see `docs/LEGAL.md`.
+CORTEX-LATTICE's original code and documentation are licensed under the MIT
+License. The complete terms are in `LICENSE`. Third-party components and
+model assets retain their own applicable licenses.
