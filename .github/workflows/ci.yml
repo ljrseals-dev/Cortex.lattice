@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  lint-type-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Ruff
+        run: ruff check src tests
+
+      - name: Mypy
+        run: mypy --strict src/cortex_lattice
+
+      - name: Pytest
+        run: pytest
+
+      - name: Network-ban check
+        run: |
+          # Fail if network-related imports appear outside util/download.py
+          set -e
+          if grep -RIn --include='*.py' \
+              -e 'import socket' -e 'from socket' \
+              -e 'import urllib' -e 'from urllib' \
+              -e 'import requests' -e 'from requests' \
+              -e 'import http.client' -e 'from http.client' \
+              -e 'import httpx' -e 'from httpx' \
+              src/cortex_lattice | grep -v 'util/download.py' ; then
+            echo "Unexpected network import outside util/download.py"
+            exit 1
+          fi
+          echo "Network-ban check passed"
+
+      - name: No dangerous constructs
+        run: |
+          set -e
+          if grep -RIn --include='*.py' \
+              -e 'shell=True' -e '\beval(' -e '\bexec(' \
+              -e 'import pickle' -e 'from pickle' \
+              -e 'import marshal' -e 'from marshal' \
+              src/cortex_lattice ; then
+            echo "Forbidden construct found"
+            exit 1
+          fi
+          echo "Dangerous-construct check passed"
+
+      - name: Product-name hygiene
+        run: |
+          set -e
+          # Product name, package, CLI, binaries, extension must not contain these
+          if grep -RIn --include='*.py' --include='*.toml' --include='*.yml' \
+              -e 'Fujitsu' -e 'Kozuchi' \
+              src pyproject.toml .github 2>/dev/null | grep -v 'LEGAL\|NOTICE\|CREDITS\|docs/' ; then
+            echo "Forbidden product-name token in non-attribution path"
+            exit 1
+          fi
+          echo "Name hygiene check passed"

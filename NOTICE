@@ -1,0 +1,20 @@
+CORTEX-LATTICE
+==============
+
+CORTEX-LATTICE is derived from PHOTON Rebuilt, an independent, unofficial,
+noncommercial, no-fee implementation based on the published PHOTON paper.
+
+This project is NOT affiliated with, endorsed by, or sponsored by Fujitsu,
+Kozuchi, or any employee or contractor of Fujitsu. Any statement that
+Fujitsu's Dr. Yuma Ichikawa granted permission is labeled UNKNOWN/PLAUSIBLE
+unless an official public source is linked; it is not repeated as fact.
+
+The product name, package name, CLI, binaries, and file extension contain
+none of: Fujitsu, Kozuchi, PHOTON. Mentions of "PHOTON" appear only in
+attribution, legal notices, and the legacy importer (e.g. "imports legacy
+PHOTON-format bundles").
+
+Model weights keep their own licenses. Users must verify each model's terms.
+This distribution never bundles weights.
+
+See LICENSE, CREDITS.md, and docs/LEGAL.md.

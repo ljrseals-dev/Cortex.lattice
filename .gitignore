@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.venv/
+venv/
+.env
+.python-version
+
+# Tools
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+.hypothesis/
+
+# Native
+native/build/
+native/build-sanitize/
+*.o
+*.a
+*.so
+*.dylib
+
+# Project runtime
+.lattice/
+.photon/
+*.lattice
+*.photon
+
+# Editor / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs (security events only when enabled)
+logs/
+*.log
