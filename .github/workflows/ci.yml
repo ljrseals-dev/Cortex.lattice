@@ -59,6 +59,17 @@ jobs:
             exit 1
           fi
           echo "Name hygiene check passed"
+  llvm-toolchain:
+    name: Full LLVM toolchain
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LLVM tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes cmake make clang lld llvm
+      - name: Build with Clang, LLD, and LLVM utilities
+        run: make native-llvm
   native-compiler-matrix:
     name: Native build (${{ matrix.compiler.name }})
     strategy:
