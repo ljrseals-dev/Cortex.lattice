@@ -1,4 +1,4 @@
-# CORTEX-LATTICE
+. # CORTEX-LATTICE
 
 **Local-first GGUF → `.lattice` converter and Lattice Engine runtime**
 
@@ -64,4 +64,4 @@ make test
 
 ## License
 
-Noncommercial No-Fee — see `LICENSE`.
+MIT LICENSE — see `LICENSE`.
