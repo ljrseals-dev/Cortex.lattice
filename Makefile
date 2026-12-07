@@ -2,7 +2,7 @@
 
 PYTHON ?= python3
 PIP ?= pip
-CXX ?= c++
+CXX = c++
 
 help:
 	@echo "CORTEX-LATTICE targets:"
