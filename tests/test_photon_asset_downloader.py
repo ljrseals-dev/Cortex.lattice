@@ -25,9 +25,11 @@ class PhotonAssetMetadataTests(unittest.TestCase):
 
     def test_rejects_missing_lfs_digest(self) -> None:
         payload = [{"path": "model.photon", "size": 123}]
-        with patch("scripts.download_photon_asset._read_json", return_value=payload):
-            with self.assertRaises(DownloadError):
-                find_asset_metadata("owner/model", "b" * 40, "model.photon")
+        with (
+            patch("scripts.download_photon_asset._read_json", return_value=payload),
+            self.assertRaises(DownloadError),
+        ):
+            find_asset_metadata("owner/model", "b" * 40, "model.photon")
 
     def test_requires_exactly_one_matching_filename(self) -> None:
         payload = [{"path": "other.photon", "size": 123, "lfs": {"oid": "a" * 64}}]
