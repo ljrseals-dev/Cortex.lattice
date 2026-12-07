@@ -1,39 +1,30 @@
 name: CI
-
 on:
   push:
     branches: [main, master]
   pull_request:
     branches: [main, master]
-
 jobs:
   lint-type-test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-
       - name: Install
         run: |
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
-
       - name: Ruff
         run: ruff check src tests
-
       - name: Mypy
         run: mypy --strict src/cortex_lattice
-
       - name: Pytest
         run: pytest
-
       - name: Network-ban check
         run: |
-          # Fail if network-related imports appear outside util/download.py
           set -e
           if grep -RIn --include='*.py' \
               -e 'import socket' -e 'from socket' \
@@ -46,7 +37,6 @@ jobs:
             exit 1
           fi
           echo "Network-ban check passed"
-
       - name: No dangerous constructs
         run: |
           set -e
@@ -59,11 +49,9 @@ jobs:
             exit 1
           fi
           echo "Dangerous-construct check passed"
-
       - name: Product-name hygiene
         run: |
           set -e
-          # Product name, package, CLI, binaries, extension must not contain these
           if grep -RIn --include='*.py' --include='*.toml' --include='*.yml' \
               -e 'Fujitsu' -e 'Kozuchi' \
               src pyproject.toml .github 2>/dev/null | grep -v 'LEGAL\|NOTICE\|CREDITS\|docs/' ; then
@@ -71,3 +59,49 @@ jobs:
             exit 1
           fi
           echo "Name hygiene check passed"
+  llvm-toolchain:
+    name: Full LLVM toolchain
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LLVM tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes cmake make clang lld llvm
+      - name: Build with Clang, LLD, and LLVM utilities
+        run: make native-llvm
+  native-compiler-matrix:
+    name: Native build (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: GCC
+            os: ubuntu-latest
+            package: g++
+            cxx: g++
+          - name: Clang
+            os: ubuntu-latest
+            package: clang
+            cxx: clang++
+          - name: AppleClang
+            os: macos-latest
+            cxx: clang++
+          - name: MSVC
+            os: windows-latest
+            cxx: cl
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Linux compiler and CMake
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes cmake ${{ matrix.package }}
+      - name: Set up MSVC
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+      - name: Configure
+        run: cmake -S native -B native/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.cxx }} -DLATTICE_WARNINGS_AS_ERRORS=ON
+      - name: Build
+        run: cmake --build native/build --config Release --parallel
