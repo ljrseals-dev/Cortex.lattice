@@ -46,6 +46,26 @@ lattice import-photon legacy.photon -o migrated.lattice
 | Archive | Provenance + legal | Working |
 | Soul | Privacy + truth-status rules | Present |
 
+## 100-trees orchestration (optional)
+
+CORTEX-LATTICE can explicitly delegate task routing, evaluation, benchmarking,
+and review workflows to [100-trees](https://github.com/ljrseals-dev/100-trees).
+This remains a separate, optional tool; it is not imported or started during
+normal CORTEX-LATTICE operations.
+
+```bash
+pip install -e ".[orchestration]"
+lattice ctree -- route "review the conversion pipeline"
+lattice ctree -- eval --spec oss-moe-30b
+lattice ctree -- portfolio
+```
+
+See [docs/INTEGRATION-100-TREES.md](docs/INTEGRATION-100-TREES.md) for
+installation, delegation boundaries, and safety notes. HTTP-backed ctree
+experiments can send prompts/source to the configured endpoint; review/run
+modes can execute generated code or test commands. Use controlled endpoints
+and isolated environments for untrusted work.
+
 ## Development
 
 ```bash
