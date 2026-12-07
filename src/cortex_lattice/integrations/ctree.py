@@ -19,7 +19,7 @@ def run_ctree(arguments: Sequence[str]) -> int:
     if executable is None:
         raise CTreeUnavailableError(
             "ctree is not installed; install with "
-            "'python -m pip install -e ".[orchestration]'."
+            "'python -m pip install -e .[orchestration]'."
         )
     completed = subprocess.run([executable, *arguments], check=False)
     return completed.returncode
