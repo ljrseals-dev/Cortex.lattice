@@ -1,11 +1,9 @@
 name: CI
-
 on:
   push:
     branches: [main, master]
   pull_request:
     branches: [main, master]
-
 jobs:
   lint-type-test:
     runs-on: ubuntu-latest
@@ -61,9 +59,8 @@ jobs:
             exit 1
           fi
           echo "Name hygiene check passed"
-
   native-compiler-matrix:
-    name: Native build (\${{ matrix.compiler.name }})
+    name: Native build (${{ matrix.compiler.name }})
     strategy:
       fail-fast: false
       matrix:
@@ -82,18 +79,18 @@ jobs:
           - name: MSVC
             os: windows-latest
             cxx: cl
-    runs-on: \${{ matrix.compiler.os }}
+    runs-on: ${{ matrix.compiler.os }}
     steps:
       - uses: actions/checkout@v4
       - name: Install Linux compiler and CMake
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install --yes cmake \${{ matrix.compiler.package }}
+          sudo apt-get install --yes cmake ${{ matrix.compiler.package }}
       - name: Set up MSVC
         if: runner.os == 'Windows'
         uses: ilammy/msvc-dev-cmd@v1
       - name: Configure
-        run: cmake -S native -B native/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=\${{ matrix.compiler.cxx }} -DLATTICE_WARNINGS_AS_ERRORS=ON
+        run: cmake -S native -B native/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.compiler.cxx }} -DLATTICE_WARNINGS_AS_ERRORS=ON
       - name: Build
         run: cmake --build native/build --config Release --parallel
