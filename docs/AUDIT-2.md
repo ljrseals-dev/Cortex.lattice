@@ -3,7 +3,7 @@
 **Audit branch:** `phase2/gate-b-audit`
 **Audit base:** `3bf8d514f91e279ac7a0d7cade4e3d41b1206215`
 **Audit status:** Partial — source review completed for the files listed below; executable checks NOT RUN because the audit runtime could not resolve GitHub to clone the repository.
-**Gate A:** Approved — Option A. License reconciliation changes are included in this branch.
+**Licensing update:** The earlier Gate A Option A interpretation was superseded by the repository owner's explicit direction to use MIT for all original CORTEX-LATTICE code and project-authored documentation. The repository provenance record describes this as a green-field scaffold with no PHOTON Rebuilt source tree supplied or copied.
 
 ## 1. Commands and execution evidence
 
@@ -34,13 +34,16 @@ The source review fetched these files from the audit branch: `Makefile`, `README
 
 This is a file-level source review, not a complete checkout or repository-wide scan.
 
-## 3. Licensing reconciliation
+## 3. Licensing and provenance reconciliation
 
-- **DONE in this branch:** Removed the conflicting MIT text from root `LICENSE` and replaced it with the full PHOTON Rebuilt Noncommercial No-Fee License 1.2 text retrieved from the upstream repository.
-- **DONE in this branch:** Updated `README.md` and `pyproject.toml` to identify the approved license scope and explicitly state that no MIT grant is made.
-- **DONE in this branch:** Rewrote `docs/LEGAL.md` to record Gate A Option A, short license quotations, obligations, and unresolved provenance questions.
-- **UNKNOWN:** Exact file-level boundary between derived and independently authored material. No claim is made that the current provenance map is complete.
-- **UNKNOWN:** Scope and authority of any upstream permission attributed to a Fujitsu researcher. The upstream README assertion is not independent verification.
+- **DONE in this branch:** Root `LICENSE` now contains the standard MIT License, with copyright assigned to Lewis James Seals Jr.
+- **DONE in this branch:** `pyproject.toml` declares MIT and uses the OSI-approved MIT classifier.
+- **DONE in this branch:** `README.md`, `NOTICE`, `CREDITS.md`, and `docs/LEGAL.md` state that original CORTEX-LATTICE code and project-authored documentation are MIT-licensed.
+- **DONE in this branch:** `docs/PROVENANCE.md` records a green-field scaffold created without a PHOTON Rebuilt source tree. The existing legacy importer stores opaque input bytes; it does not port the upstream converter or runtime.
+- **DONE in this branch:** `docs/RENAME.md` now distinguishes a new implementation from a source-tree rename.
+- **Scope:** MIT applies to original CORTEX-LATTICE code and project-authored documentation. Third-party dependencies, model weights, tokenizers, and external material remain under their own applicable licenses.
+- **NOT CLAIMED:** The project does not claim ownership of PHOTON research, Fujitsu/Kozuchi marks, external model assets, or third-party components.
+- **Evidence basis:** Repository `docs/PROVENANCE.md` and `docs/RENAME.md` explicitly state that no PHOTON Rebuilt source tree was supplied or copied when the green-field scaffold was created.
 
 ## 4. Source-review findings
 
@@ -163,9 +166,12 @@ The README now marks byte identity, determinism, complete fail-closed validation
 ### Changed in this audit branch
 
 - `LICENSE`
-- `docs/LEGAL.md`
 - `README.md`
 - `pyproject.toml`
+- `NOTICE`
+- `CREDITS.md`
+- `docs/LEGAL.md`
+- `docs/RENAME.md`
 - `docs/AUDIT-2.md`
 
 ### Ran
