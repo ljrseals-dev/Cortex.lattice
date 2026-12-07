@@ -1,0 +1,40 @@
+name: Fetch PHOTON model asset
+
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Hugging Face branch, tag, or immutable commit
+        required: true
+        default: main
+        type: string
+      output:
+        description: Absolute persistent path on the self-hosted runner
+        required: true
+        default: /srv/cortex-lattice/assets/Inkling2-mini-unlock-PHOTON.photon
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    # Deliberately self-hosted: the model is large and must remain on the
+    # operator-controlled machine, not in Git, a release, or a CI artifact.
+    runs-on: self-hosted
+    timeout-minutes: 720
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Verify Python
+        run: python3 --version
+
+      - name: Download and verify upstream asset
+        env:
+          HF_REVISION: ${{ inputs.revision }}
+          ASSET_OUTPUT: ${{ inputs.output }}
+        run: |
+          python3 scripts/download_photon_asset.py \
+            --revision "$HF_REVISION" \
+            --output "$ASSET_OUTPUT"
