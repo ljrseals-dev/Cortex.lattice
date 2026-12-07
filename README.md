@@ -1,4 +1,4 @@
-. # CORTEX-LATTICE
+# CORTEX-LATTICE
 
 **Local-first GGUF → `.lattice` converter and Lattice Engine runtime**
 
