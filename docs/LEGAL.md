@@ -18,8 +18,8 @@ including the copyright and permission notice in copies or substantial portions.
 It does not impose a noncommercial-use restriction, prohibit commercial use,
 require free distribution, or prohibit charging for products or services.
 
-This project does not impose any additional project-level noncommercial,
-no-fee, or payment restriction.
+This project does not impose any additional project-level use restriction
+beyond the MIT License.
 
 ## Provenance and scope
 
