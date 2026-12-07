@@ -12,6 +12,7 @@ from cortex_lattice.format.legacy_photon import LegacyPhotonError, import_photon
 from cortex_lattice.format.reader import LatticeReader
 from cortex_lattice.format.validate import ValidationError, validate_bundle
 from cortex_lattice.format.writer import LatticeWriter
+from cortex_lattice.integrations.ctree import CTreeUnavailableError, run_ctree
 from cortex_lattice.util.hashing import sha256_file
 
 
@@ -97,6 +98,17 @@ def _cmd_import_photon(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_ctree(args: argparse.Namespace) -> int:
+    forwarded = args.arguments
+    if forwarded and forwarded[0] == "--":
+        forwarded = forwarded[1:]
+    try:
+        return run_ctree(forwarded)
+    except (CTreeUnavailableError, ValueError) as exc:
+        print(f"FAIL: {exc}", file=sys.stderr)
+        return 2
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="lattice",
@@ -130,6 +142,11 @@ def build_parser() -> argparse.ArgumentParser:
     imp.add_argument("-o", "--output", required=True, help="output .lattice path")
     imp.set_defaults(func=_cmd_import_photon)
 
+    tree = sub.add_parser("ctree", help="explicitly delegate to the optional 100-trees CLI")
+    tree.add_argument("arguments", nargs=argparse.REMAINDER,
+                      help="arguments passed unchanged to ctree (use -- before them)")
+    tree.set_defaults(func=_cmd_ctree)
+
     return p
 
 
@@ -137,7 +154,6 @@ def main(argv: list[str] | None = None) -> None:
     parser = build_parser()
     args = parser.parse_args(argv)
     if getattr(args, "version", False) or args.command is None:
-        # bare --version or no subcommand
         if getattr(args, "version", False) or (argv and "--version" in argv):
             raise SystemExit(_cmd_version(args))
         parser.print_help()

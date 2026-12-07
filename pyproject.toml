@@ -40,6 +40,9 @@ torch = [
     "torch>=2.2",
 ]
 cuda = []  # documentation only; no Python dependency
+orchestration = [
+    "ctree @ git+https://github.com/ljrseals-dev/100-trees.git@271233fd394b48e3f8cf5276e1ef5f196bf194d7",
+]
 
 [project.scripts]
 lattice = "cortex_lattice.cli:main"
