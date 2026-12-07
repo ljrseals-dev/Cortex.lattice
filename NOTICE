@@ -1,20 +1,23 @@
 CORTEX-LATTICE
 ==============
 
-CORTEX-LATTICE is derived from PHOTON Rebuilt, an independent, unofficial,
-noncommercial, no-fee implementation based on the published PHOTON paper.
+CORTEX-LATTICE is a green-field implementation created without a PHOTON Rebuilt
+source tree. It includes a legacy importer for opaque .photon file preservation;
+this does not mean PHOTON Rebuilt source code or runtime components were copied.
 
-This project is NOT affiliated with, endorsed by, or sponsored by Fujitsu,
-Kozuchi, or any employee or contractor of Fujitsu. Any statement that
-Fujitsu's Dr. Yuma Ichikawa granted permission is labeled UNKNOWN/PLAUSIBLE
-unless an official public source is linked; it is not repeated as fact.
+The original CORTEX-LATTICE code and documentation are licensed under the MIT
+License. See LICENSE. The MIT License permits use, modification, redistribution,
+commercial use, and sale, subject to preservation of its copyright and permission
+notice. No additional project-level noncommercial, no-fee, or payment restriction
+is imposed.
 
-The product name, package name, CLI, binaries, and file extension contain
-none of: Fujitsu, Kozuchi, PHOTON. Mentions of "PHOTON" appear only in
-attribution, legal notices, and the legacy importer (e.g. "imports legacy
-PHOTON-format bundles").
+This project is not affiliated with, endorsed by, or sponsored by Fujitsu,
+Kozuchi, or the authors of the PHOTON research. PHOTON and .photon references
+identify historical research or the legacy file format only; they do not imply
+endorsement or ownership of third-party marks or works.
 
-Model weights keep their own licenses. Users must verify each model's terms.
-This distribution never bundles weights.
+Third-party dependencies, model weights, tokenizers, and external materials
+remain subject to their own licenses and applicable rights. This distribution
+does not bundle model weights.
 
 See LICENSE, CREDITS.md, and docs/LEGAL.md.
