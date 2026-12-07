@@ -19,6 +19,16 @@ KNOWN_SECTIONS: Final[frozenset[str]] = frozenset(
 _NAME_RE = re.compile(r"^[a-z0-9_]+$")
 
 
+def _coerce_int(value: object, field: str) -> int:
+    """Convert supported JSON integer representations without unsafe typing."""
+    if isinstance(value, bool) or not isinstance(value, (int, str, bytes, bytearray)):
+        raise ValueError(f"{field} must be an integer")
+    try:
+        return int(value)
+    except ValueError as exc:
+        raise ValueError(f"{field} must be an integer") from exc
+
+
 def known_section_names() -> frozenset[str]:
     return KNOWN_SECTIONS
 
@@ -53,11 +63,11 @@ class SectionEntry:
         name = str(d["name"])
         if not is_valid_section_name(name):
             raise ValueError(f"invalid section name: {name!r}")
-        offset = int(d["offset"])  # type: ignore[arg-type]
-        length = int(d["length"])  # type: ignore[arg-type]
+        offset = _coerce_int(d["offset"], "offset")
+        length = _coerce_int(d["length"], "length")
         sha256 = str(d["sha256"])
         compression = str(d.get("compression", "none"))
-        alignment = int(d.get("alignment", 64))  # type: ignore[arg-type]
+        alignment = _coerce_int(d.get("alignment", 64), "alignment")
         if offset < 0 or length < 0:
             raise ValueError("negative offset/length")
         if compression != "none":

@@ -46,6 +46,16 @@ lattice import-photon legacy.photon -o migrated.lattice
 | Archive | Provenance + legal | Working |
 | Soul | Privacy + truth-status rules | Present |
 
+## PHOTON sample asset
+
+Download the upstream PHOTON sample bundle on demand with SHA-256 verification:
+
+```bash
+python scripts/download_photon_asset.py
+```
+
+The asset is kept outside Git at `.lattice/assets/`. See [PHOTON asset download and provenance](docs/PHOTON-ASSET.md). No network access occurs during install or ordinary CLI startup.
+
 ## Development
 
 ```bash

@@ -5,10 +5,10 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cortex-lattice"
 version = "0.1.0-alpha"
-description = "CORTEX-LATTICE: local-first GGUF-to-.lattice converter and Lattice Engine runtime (derived from the unofficial PHOTON Rebuilt lineage; independent, noncommercial, no-fee)"
+description = "CORTEX-LATTICE: local-first GGUF-to-.lattice converter and Lattice Engine runtime (derived from the unofficial PHOTON Rebuilt lineage)"
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "Noncommercial No-Fee (see LICENSE)" }
+license = "MIT"
 authors = [
     { name = "CORTEX-LATTICE contributors" }
 ]
@@ -16,7 +16,6 @@ keywords = ["llm", "gguf", "lattice", "local-first", "offline", "bundle"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
-    "License :: Other/Proprietary License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -68,5 +67,5 @@ packages = ["cortex_lattice"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = [".", "src"]
 addopts = "-q --tb=short"
