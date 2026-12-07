@@ -1,7 +1,32 @@
 cmake_minimum_required(VERSION 3.16)
-project(lattice-core LANGUAGES C CXX)
+project(lattice-core LANGUAGES CXX)
+
+option(LATTICE_WARNINGS_AS_ERRORS "Treat native compiler warnings as errors" ON)
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-add_compile_options(-Wall -Wextra -Werror)
-# Placeholder: real sources land when ported from lineage
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 add_library(lattice-core STATIC placeholder.cpp)
+target_compile_features(lattice-core PUBLIC cxx_std_17)
+
+if(MSVC)
+    target_compile_options(lattice-core PRIVATE /W4)
+    if(LATTICE_WARNINGS_AS_ERRORS)
+        target_compile_options(lattice-core PRIVATE /WX)
+    endif()
+elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang|AppleClang")
+    target_compile_options(lattice-core PRIVATE -Wall -Wextra -Wpedantic)
+    if(LATTICE_WARNINGS_AS_ERRORS)
+        target_compile_options(lattice-core PRIVATE -Werror)
+    endif()
+else()
+    message(FATAL_ERROR "Unsupported C++ compiler: ${CMAKE_CXX_COMPILER_ID}. Supported: GCC, Clang, AppleClang, MSVC.")
+endif()
+
+message(STATUS "C++ compiler: ${CMAKE_CXX_COMPILER}")
+message(STATUS "C++ compiler ID: ${CMAKE_CXX_COMPILER_ID}")
+message(STATUS "C++ compiler version: ${CMAKE_CXX_COMPILER_VERSION}")
+message(STATUS "C++ standard: C++17")
+message(STATUS "Warnings as errors: ${LATTICE_WARNINGS_AS_ERRORS}")
