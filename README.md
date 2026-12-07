@@ -29,6 +29,7 @@ lattice import-photon legacy.photon -o migrated.lattice
 ## Design principles
 
 - Local-first; no telemetry or background network is intended.
+- Current `lattice pack` wraps the input file as opaque `base_weights`; GGUF header/tensor parsing is not yet implemented.
 - Fail-closed validation is intended; complete rule-by-rule verification is **UNKNOWN** pending Gate C.
 - Weight byte-identity: **UNKNOWN** pending execution of the existing test and Gate C integration tests.
 - Deterministic output: **UNKNOWN** pending execution of the existing test and Gate C integration tests.
