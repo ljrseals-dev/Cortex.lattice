@@ -2,6 +2,7 @@
 
 PYTHON ?= python3
 PIP ?= pip
+CXX ?= c++
 
 help:
 	@echo "CORTEX-LATTICE targets:"
@@ -10,8 +11,8 @@ help:
 	@echo "  make typecheck   - mypy --strict"
 	@echo "  make test        - pytest"
 	@echo "  make build       - python -m build"
-	@echo "  make native      - build lattice-core (CMake)"
-	@echo "  make sanitize    - ASan/UBSan debug native build"
+	@echo "  make native      - build lattice-core with CXX (default: c++)"
+	@echo "  make sanitize    - ASan/UBSan debug build with CXX"
 	@echo "  make clean       - remove build artifacts"
 
 install:
@@ -30,16 +31,14 @@ build:
 	$(PYTHON) -m build
 
 native:
-	mkdir -p native/build
-	cd native/build && cmake .. -DCMAKE_BUILD_TYPE=Release && cmake --build .
+	cmake -S native -B native/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER="$(CXX)"
+	cmake --build native/build --parallel
 
 sanitize:
-	mkdir -p native/build-sanitize
-	cd native/build-sanitize && \
-		cmake .. -DCMAKE_BUILD_TYPE=Debug \
-		-DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer" \
-		-DCMAKE_C_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer" && \
-		cmake --build .
+	cmake -S native -B native/build-sanitize -DCMAKE_BUILD_TYPE=Debug \
+		-DCMAKE_CXX_COMPILER="$(CXX)" \
+		-DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer"
+	cmake --build native/build-sanitize --parallel
 
 clean:
 	rm -rf build dist *.egg-info src/*.egg-info native/build native/build-sanitize .pytest_cache .mypy_cache .ruff_cache
