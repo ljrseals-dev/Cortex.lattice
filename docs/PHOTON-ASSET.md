@@ -16,6 +16,13 @@ python scripts/download_photon_asset.py
 The verified file is written to `.lattice/assets/Inkling2-mini-unlock-PHOTON.photon`.
 Override the destination with `--output /path/to/file.photon`.
 
+For an operator-triggered fetch on a persistent, operator-managed GitHub Actions
+runner, use **Actions → Fetch PHOTON model asset → Run workflow**. Select the
+Hugging Face revision and an absolute destination path on that runner. The
+workflow is manual-only and uses a `self-hosted` runner so the large model stays
+on your machine; it does not upload the model to GitHub, create a release, or
+run on ordinary pushes. The runner must have Python 3 and enough free disk space.
+
 The downloader:
 - resolves the selected Hugging Face revision to an immutable commit;
 - obtains the exact file's LFS SHA-256 and size from that commit's Hub metadata;
