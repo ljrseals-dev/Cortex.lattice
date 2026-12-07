@@ -12,7 +12,7 @@ help:
 	@echo "  make test        - pytest"
 	@echo "  make build       - python -m build"
 	@echo "  make native      - build lattice-core with CXX (default: c++)"
-	@echo "  make sanitize    - ASan/UBSan debug build with CXX"
+	@echo "  make sanitize    - sanitizer build supported by selected compiler"
 	@echo "  make clean       - remove build artifacts"
 
 install:
@@ -32,13 +32,12 @@ build:
 
 native:
 	cmake -S native -B native/build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER="$(CXX)"
-	cmake --build native/build --parallel
+	cmake --build native/build --config Release --parallel
 
 sanitize:
 	cmake -S native -B native/build-sanitize -DCMAKE_BUILD_TYPE=Debug \
-		-DCMAKE_CXX_COMPILER="$(CXX)" \
-		-DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer"
-	cmake --build native/build-sanitize --parallel
+		-DCMAKE_CXX_COMPILER="$(CXX)" -DLATTICE_ENABLE_SANITIZERS=ON
+	cmake --build native/build-sanitize --config Debug --parallel
 
 clean:
 	rm -rf build dist *.egg-info src/*.egg-info native/build native/build-sanitize .pytest_cache .mypy_cache .ruff_cache
