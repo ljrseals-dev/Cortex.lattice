@@ -65,7 +65,7 @@ jobs:
           set -e
           # Product name, package, CLI, binaries, extension must not contain these
           if grep -RIn --include='*.py' --include='*.toml' --include='*.yml' \
-              -e 'Fujitsu' -e 'Kozuchi' \
+              -e 'Fuji''tsu' -e 'Ko''zuchi' \
               src pyproject.toml .github 2>/dev/null | grep -v 'LEGAL\|NOTICE\|CREDITS\|docs/' ; then
             echo "Forbidden product-name token in non-attribution path"
             exit 1
